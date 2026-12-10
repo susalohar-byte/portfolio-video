@@ -7,3 +7,8 @@ voice/.cache/
 .DS_Store
 postcard/voice/*_*.wav
 postcard/voice/gap.wav
+toddy-3d/node_modules/
+toddy-3d/out/
+toddy-3d/audio/
+toddy-3d/voice/preview/
+toddy-3d/preview.mp4

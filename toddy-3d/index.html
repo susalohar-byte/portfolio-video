@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:AnekB;font-weight:800;src:url(fonts/anek-bangla-bengali-800-normal.woff2)}
+@font-face{font-family:AnekB;font-weight:800;src:url(fonts/anek-bangla-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+20B9,U+2026,U+2192,U+2013}
+@font-face{font-family:AnekB;font-weight:700;src:url(fonts/anek-bangla-bengali-700-normal.woff2)}
+@font-face{font-family:AnekB;font-weight:700;src:url(fonts/anek-bangla-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+20B9,U+2026,U+2192,U+2013}
+@font-face{font-family:Oswald;font-weight:700;src:url(fonts/oswald-latin-700-normal.woff2)}
+html,body{margin:0;background:#111}#out{width:360px;height:640px}#gl{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<canvas id=gl width=1080 height=1920></canvas><canvas id=out width=1080 height=1920></canvas>
+<script type=module>
+import * as film from './film3d.js';
+const vdir = new URLSearchParams(location.search).get('voice') === 'preview' ? 'voice/preview' : 'voice';
+const [lines, dur] = await Promise.all([fetch('lines.json').then(r => r.json()), fetch(vdir + '/dur.json').then(r => r.json())]);
+film.setup(lines, dur);
+await Promise.all(['800 150px AnekB', '700 44px AnekB', '700 40px Oswald'].map(f => document.fonts.load(f, 'বাংলা A ₹')));
+await film.init(document.getElementById('gl'), document.getElementById('out'));
+const out = document.getElementById('out');
+window.thumb = async () => { film.thumb(); return out.toDataURL('image/jpeg', 0.93); };
+window.frame = async t => { film.draw(t); return out.toDataURL('image/jpeg', 0.9); };
+window.META = { DURATION: film.DURATION, FPS: film.FPS, events: film.events(), voice: film.voiceStarts(), vdir };
+window.READY = true;
+</script>
